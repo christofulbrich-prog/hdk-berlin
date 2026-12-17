@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christof Ulbrich — Meisterschülerstudium, HdK Berlin 1988–1994</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600;700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --grey: #8b8989;
+    --ink: #000;
+    --bg: #fff;
+    --u: calc(100vw / 1440); /* 1 design pixel at the 1440 frame */
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: 'Roboto Mono', 'Courier New', monospace; font-size: 10px; line-height: 1.3; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+  ul { margin: 0; padding: 0; }
+
+  /* ---------- top area (fixed on desktop) ---------- */
+  .top {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    background: transparent;   /* trial: images scroll up under the text with no white layer (was: var(--bg)) */
+    padding: 6px 10px 20px;
+    display: grid;
+    /* columns follow the 1440 frame (name 10, dates end 232, sections 280, copy 780) and scale with the window */
+    grid-template-columns:
+      max(87px, calc(103 * var(--u)))
+      max(112px, calc(119 * var(--u)))
+      max(24px, calc(48 * var(--u)))
+      max-content                        /* section names: as wide as the longest (never squeezed, so the rows stay level with the dates) */
+      minmax(24px, 1fr)                  /* flexible gap: shrinks first as the window narrows */
+      max(360px, calc(502 * var(--u)));  /* copy: against the right edge, 502 at 1440, never under 360 */
+    column-gap: 0;
+  }
+  .top > .name { grid-column: 1; }
+  .top > .dates { grid-column: 2; }
+  .top > .sections { grid-column: 4; }
+  .top > .copy { grid-column: 6; }
+  .name { font-size: 12px; font-weight: 600; text-transform: uppercase; line-height: 1.33; width: 77px; margin: 0; padding-top: 0; }
+  .dates { text-align: right; padding-top: 1px; }
+  .dates li, .sections li { list-style: none; }
+  .dates button { color: var(--grey); text-decoration: underline; text-underline-offset: 1px; text-decoration-thickness: 1px; }   /* dates underlined too, like the names */
+  .dates button:hover, .dates button:focus-visible { color: var(--ink); }
+  .dates button[aria-current="true"] { color: var(--ink); font-weight: 700; }
+  .sections { padding: 1px 0 0 0; color: var(--grey); }
+  .sections li.on { color: var(--ink); font-weight: 600; }
+  .sections button { color: inherit; font-weight: inherit; text-decoration: underline; text-underline-offset: 1px; text-decoration-thickness: 1px; }   /* names link too, like the dates */
+  .sections button:hover { color: var(--ink); }
+  .dates li.two, .sections li.two { min-height: 2.6em; }   /* a name broken onto two lines keeps the rows level */
+  .copy { padding-top: 0; }
+  .copy ul li { list-style: none; position: relative; padding-left: 10px; }
+  .copy ul li::before { content: "•"; position: absolute; left: 0; }
+  .copy p { margin: 0 0 6px; }
+  .copy .meta { margin-top: 8px; color: var(--grey); }
+  .copy .meta p { margin: 0; }
+  .copy.swap { animation: copyIn .45s ease both; }
+  @keyframes copyIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ---------- image area ---------- */
+  /* images start at 223 px in the 1440 frame, and never under a taller top area */
+  main { padding: max(calc(223 * var(--u)), calc(var(--top, 100px) + 40px)) 10px 120px; }
+
+  /* tablet: the copy moves under the nav so it keeps a readable width */
+  @media (max-width: 840px) and (min-width: 701px) {   /* was 1100: only once the copy (min 360) no longer fits beside the names */
+    .top { row-gap: 16px; }
+    .top > .copy { grid-column: 4 / -1; max-width: 502px; }   /* was 628, 20% narrower */
+  }
+  .board { position: relative; display: flex; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; }
+  /* trial (LINE_SECTIONS): one long line of images against the right edge */
+  .board.line { flex-direction: column; align-items: flex-end; row-gap: 0; }   /* no gaps (was 24 plus each slot's gap) */
+  .board.line figure { margin-top: 0 !important; position: relative; display: flex; flex-direction: column; }
+  .board.line figcaption { order: 2; height: auto; margin: 0; padding: 8px 0 24px; text-align: left; line-height: 1.3; }   /* label under the image, at its left edge (was beside the top-left corner) */
+  .board.line figcaption { color: #000; }   /* desktop + tablet label colour (mobile has its own rule below) */
+  .board.line .show.uneven .frames { background: #f1efec; }   /* shorter frames sit centred on grey, not white */
+  .board.line .show.uneven .frames img { align-self: center; object-position: center; }
+  /* first page: its one image sits in the middle of the space under the top area */
+  @media (min-width: 701px) {
+    .board.centred { justify-content: center; align-items: center; min-height: calc(100vh - var(--top, 100px)); }
+    body.centred main { padding-top: var(--top, 100px); padding-bottom: 0; }
+  }
+  .col:nth-child(1) { width: calc(473 * var(--u)); }
+  .col:nth-child(2) { width: calc(523 * var(--u)); }
+  .col:nth-child(3) { flex: 1; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; background: #f1efec; }
+  .show .frames { display: grid; }
+  .show .frames img { grid-area: 1 / 1; visibility: hidden; }   /* hard cut: no transition */
+  .show .frames img.on { visibility: visible; }
+  /* grid-wide slideshows: a fixed box in the first frame's proportions; other frames fit inside it, top left */
+  .show.fit .frames { display: block; position: relative; }
+  .show.fit .frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left top; background: none; }
+  /* slideshows that mix portrait and landscape: a tinted square (or the grid box) frames every image, centred */
+  .show.mixed .frames { display: block; position: relative; background: #f1efec; }   /* light grey (black was tried) */
+  .show.mixed .frames img { position: absolute; inset: 0 4%; width: 92%; height: 100%; object-fit: contain; object-position: center; background: none; }   /* 4% black band left and right */
+  figcaption { color: var(--grey); text-transform: uppercase; height: 18px; font-size: 8px; }   /* was 10px (body size); 8px keeps the longer titles on one line */
+  figure.in, .path > .in { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }   /* study path rises like the images */
+  @keyframes rise { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+  .totop { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    figure.in, .path > .in, .copy.swap { animation: none; }
+  }
+
+  /* ---------- mobile: nothing fixed, one column ---------- */
+  @media (max-width: 700px) {
+    .top { position: static; grid-template-columns: 97px 1fr 34px 1fr; padding: 7px 10px 0; row-gap: 32px; }
+    .top > .name { grid-column: 1; }
+    .top > .dates { grid-column: 2; text-align: right; }
+    .top > .sections { grid-column: 4; }
+    .top > .copy { grid-column: 1 / -1; max-width: none; }
+    main { padding: 56px 10px 40px; }
+    .board { display: block; }
+    .col { width: auto !important; display: contents; }
+    .board figure { margin-bottom: 24px; }
+    .board.centred { min-height: 0; }
+    .board.centred figure { margin-left: auto !important; margin-right: auto; }   /* first page: centred across */
+    .totop { display: block; text-align: center; padding: 8px 0 40px; }
+    /* trial line on phones: one unbroken grey stripe, edge to edge; full-width images, each label just above its image */
+    .board.line { background: #f1efec; margin: 0 -10px; }
+    .board.line figure { width: 100% !important; margin: 0 !important; }
+    .board.line .show.mixed:not(.fit) .frames { aspect-ratio: 5 / 4 !important; }   /* phones: mixed slideshows 5 wide by 4 high instead of square */
+    .board.line figcaption { padding: 8px 10px 22px; color: #000; }   /* phones: label under the image, on the grey; mobile label colour */
+    .totop button { font-size: 12px; }
+  }
+
+  /* first page: the study path (timeline + table), adapted from the "Path to Meisterschüler" artifact */
+  .path { width: min(100%, calc(1100 * var(--u)), 1100px); min-width: 0; --ink: #000; --dim: #c4c4c4; --mid: #777; color: var(--ink); }
+  .board.centred .path { align-self: flex-start; margin-right: auto; padding-top: 60px; }   /* gap from the nav to the headline: 81px, now 121 (+50%) */
+  @media (max-width: 840px) and (min-width: 701px) { .board.centred .path { padding-top: 42px; } }   /* tablet: copy to headline 45px, now 67 (+50%) */   /* left edge in line with the name at the top */
+  .path .path-h { font-weight: 400; font-size: clamp(28.6px, 3.96vw, 57.2px); line-height: 1.05; letter-spacing: -.03em; max-width: none; margin: 0 0 clamp(32px, 6vh, 64px); }   /* headline from the artifact */
+  .path .scroll { overflow-x: auto; padding-bottom: 12px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }   /* phones: swipe sideways through the timeline */
+  .path .tl { min-width: 760px; display: grid; grid-template-columns: minmax(0,1.4fr) repeat(11, minmax(0,1fr)); }
+  .path .ph { grid-row: 1; padding: 0 14px 14px 0; transition: color .2s; }
+  .path .ph b { display: block; font-weight: 500; font-size: 15px; line-height: 1.15; margin-top: 2px; }
+  .path .ph i { font-style: normal; display: block; margin-top: 3px; color: var(--mid); }
+  .path .bar { grid-row: 2; height: 10px; background: var(--ink); transition: background .2s; margin-right: 3px; }
+  .path .bar.opt { background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 10px); }
+  .path .ticks { grid-row: 3; display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; border-left: 1px solid var(--ink); margin-top: 8px; }
+  .path .ticks span { border-right: 1px solid var(--dim); padding: 5px 0 0 5px; height: 26px; }
+  .path .ms { grid-row: 4; padding: 12px 0 0 0; position: relative; text-transform: uppercase; font-size: 8px; text-align: right; white-space: nowrap; transition: color .2s; }   /* label block ends at the divider at the end of the phase */
+  .path .ms { display: flex; justify-content: flex-end; }   /* a label wider than its column grows to the left, never past the divider */
+  .path .ms > span { display: inline-block; text-align: right; }   /* both lines end at the divider */
+  .path .row em { font-style: normal; color: var(--mid); }
+  .path .tl.on .ph, .path .tl.on .ms, .path .tl.on .ph i { color: var(--dim); }
+  .path .tl.on .bar { background: var(--dim); }
+  .path .tl.on .bar.opt { background: repeating-linear-gradient(90deg, var(--dim) 0 6px, transparent 6px 10px); }
+  .path .tl .x, .path .tl .x i { color: var(--ink) !important; }
+  .path .tl .bar.x { background: var(--ink); }
+  .path .tl .bar.opt.x { background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 10px); }
+  .path .list { margin-top: 48px; border-top: 1px solid var(--ink); }
+  .path .row { display: grid; grid-template-columns: 44px minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr); gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--dim); transition: color .2s; }
+  .path .row.h { color: var(--mid); border-bottom-color: var(--ink); font-size: 8px; text-transform: uppercase; }
+  .path .list.on .row:not(.h) { color: var(--dim); }
+  .path .list .row.x { color: var(--ink); }
+  .path a { color: inherit; text-decoration: none; }
+  .path .row a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .path [data-i] { cursor: pointer; }
+  .path .src { margin-top: 16px; color: var(--mid); font-size: 8px; text-transform: uppercase; }
+  @media (max-width: 700px) {
+    .path { width: 100%; padding: 42px 0 40px !important; }   /* phones: gap under the copy was 91px, now 109 (+20%) */
+    .path .row { grid-template-columns: 34px minmax(0,1fr) minmax(0,1fr); row-gap: 4px; }
+    .path .row > :nth-child(4), .path .row > :nth-child(5) { grid-column: 2 / -1; }
+    .path .row.h > :nth-child(4), .path .row.h > :nth-child(5) { display: none; }
+  }
+  /* exploded view (flat, like a technical drawing): each phase is its own stack, pulled apart sideways; inside it the layers (name, bar, terms, milestone) float apart up and down; then everything slides together */
+  .path.boom .tl > *, .path.boom .ticks > span { animation: boom 2.6s cubic-bezier(.7,0,.2,1) both; }
+  .path.boom .ticks { animation: none; }
+  .board:has(.path.boom) { overflow: clip; } .path.boom .scroll { overflow: visible; }   /* parts that are apart never make the page wider or taller, so no scrollbar comes and goes (that shifted the copy top right) */
+  @keyframes boom { 0% { opacity: 0; transform: translate(calc(var(--ex, 0px) * 1.5), calc(var(--ey, 0px) * 1.5)); } 15%, 40% { opacity: 1; transform: translate(var(--ex, 0px), var(--ey, 0px)); } 100% { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .path * { transition: none !important; } .path.boom .tl > *, .path.boom .ticks > span { animation: none; } }
+  /* gap from the copy (top right) to the images / headline below, on every page: +20% (desktop 80 → 96 px, tablet 62 → 74, phone 98 → 118) */
+  .board { margin-top: 16px; }
+  @media (min-width: 701px) { .board.centred { min-height: calc(100vh - var(--top, 100px) - 16px); } }
+  @media (max-width: 840px) and (min-width: 701px) { .board { margin-top: 12px; } .board.centred { min-height: calc(100vh - var(--top, 100px) - 12px); } }
+  @media (max-width: 700px) { .board { margin-top: 20px; } }
+  /* Padding column (50% / 75%): light grey bands left and right only; the block grows, the image keeps its size and height */
+  :root { --pad50: 2.4vw; --pad75: 2.8vw; }   /* normal margin in a grey block is about 1.6vw (4% of a medium block): plus 50% = 2.4vw, plus 75% = 2.8vw */
+  .padbox { padding: 0 var(--p); background: #f1efec; }
+  .padbox > img { display: block; width: 100%; }
+  @media (max-width: 700px) { :root { --pad50: 0px; --pad75: 0px; } }   /* phones: the whole line is already grey and full width, so extra padding would only shrink the image */
+</style>
+</head>
+<body>
+
+<header class="top">
+  <p class="name">Christof Ulbrich</p>
+  <ul class="dates" aria-label="Sections by semester"></ul>
+  <ul class="sections" aria-hidden="true"></ul>
+  <div class="copy" aria-live="polite"></div>
+</header>
+
+<main>
+  <div class="board" aria-label="Photographs"></div>
+  <div class="totop"><button type="button" id="totop">To the top</button></div>
+</main>
+
+<script>
+/* ---------------- content ----------------
+   Everything here is loaded from data/:
+   - images.csv         the image list (owner's spreadsheet export)
+   - image-sizes.json   web file, width and height per original (written by tools/build_images.py)
+   - sections.md        nav labels and section copy */
+const SHOW = { width: 300, interval: 2000 };   // slideshow: fixed display width in px, ms per image
+const SHOW_WIDTH = { 'live draw': 300, 'spools': 300, 'ink drawing': 300, 'painting 2': 300, 'review exhibition': 300, 'spatial drawing': 'grid', 'objects': 'column', 'b&w photography': 'grid' };   // by Slideshow name; 'grid' = as wide as a photo in its slot; 'column' = the same, without the 300 px portrait limit
+const PLACEHOLDER_FROM = 'probation';          // sections without photos borrow these until their own arrive
+const PLACEHOLDER_COUNT = 7;
+const LINE_SECTIONS = ['probation', 'basic', 'class', 'meister'];   // trial: these sections show one right-aligned line instead of three columns
+const LINE_W = { small: 25, medium: 40, large: 54 };   // line widths, % of the window: portraits small, landscapes and mixed slideshows medium
+let SECTIONS = [];
+let timers = [];
+
+// section names as used in the sheet -> page ids (case, "prof"/"professor’s" and spacing don't matter)
+const SHEET_IDS = { 'overview': 'overview', 'probation': 'probation', 'basic studies': 'basic', 'basis studies': 'basic', 'basic': 'basic',
+  'studies in prof class': 'class', 'studies in a prof class': 'class', 'meisterschuler': 'meister', 'meisterschueler': 'meister' };
+const sheetKey = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/professor[’'`]?s|professors?/g, 'prof').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+const sectionId = name => SHEET_IDS[sheetKey(name)] || (/^meisterschu?e?lerstudium/.test(sheetKey(name)) ? 'overview' : null)   // first section, by its full name
+  || (SECTIONS.some(s => s.id === sheetKey(name)) ? sheetKey(name) : null);
+
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  text = text.replace(/^﻿/, '');
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const [head, ...body] = rows.filter(r => r.some(x => x.trim()));
+  const col = re => head.findIndex(h => re.test(h));
+  const c = { file: col(/^file/i), title: col(/^title/i), sections: col(/^section/i), alt: col(/^description/i), show: col(/^slideshow/i), size: col(/^size/i), pad: col(/^padding/i) };
+  if (c.pad < 0) { const last = head.length - 1 - [...head].reverse().findIndex(h => /^description/i.test(h)); if (last !== c.alt) c.pad = last; }   // no Padding column yet: the second Description column (the old black-border one) works too
+  const padOf = v => /^\s*75\s*%?\s*$/.test(v || '') ? 75 : /^\s*50\s*%?\s*$/.test(v || '') ? 50 : 0;   // Padding: 50% or 75% (blank = normal)
+  return body.map(r => ({ file: (r[c.file] || '').trim(), title: (r[c.title] || '').trim(),
+    sections: (r[c.sections] || '').split(',').map(x => x.trim()).filter(Boolean),
+    alt: (r[c.alt] || '').trim(), show: c.show < 0 ? '' : (r[c.show] || '').trim(),
+    size: c.size < 0 ? '' : (r[c.size] || '').trim().toLowerCase(), pad: c.pad < 0 ? 0 : padOf(r[c.pad]) }))   // Size column: small / medium / large, blank = automatic
+    .map((r, i, all) => {   // a row with no Section and no Slideshow belongs to the group above it; a new Slideshow with no Section keeps the section above
+      const prev = all[i - 1];
+      if (prev && !r.sections.length) { r.sections = prev.sections; if (!r.show) r.show = prev.show; }
+      return r;
+    });
+}
+
+function parseSections(text) {
+  const out = []; let s = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    let m;
+    if ((m = line.match(/^##\s+(.+)$/))) { s = { id: m[1].trim().toLowerCase(), dates: '', name: '', copy: { paras: [], bullets: [], meta: [] } }; out.push(s); }
+    else if (!s || !line) continue;
+    else if ((m = line.match(/^dates:\s*(.*)$/i))) s.dates = m[1];
+    else if ((m = line.match(/^name:\s*(.*)$/i))) s.name = m[1];
+    else if (line.startsWith('- ')) s.copy.bullets.push(line.slice(2).trim());
+    else if (line.startsWith('>')) s.copy.meta.push(line.replace(/^>\s?/, ''));
+    else s.copy.paras.push(line);
+  }
+  return out;
+}
+
+// builds each section's list of board items: photos, and slideshows (one item, frames in row order)
+// file names: a missing extension, "_" or a space instead of "-", and upper/lower case are accepted (Kauf_6 finds Kauf-6.png)
+const fileKey = f => f.trim().replace(/\.[a-z0-9]+$/i, '').replace(/[_\s]+/g, '-').toLowerCase();
+function buildImages(rows, sizes) {
+  const byKey = {};
+  for (const [f, v] of Object.entries(sizes)) byKey[fileKey(f)] = v;
+  const items = Object.fromEntries(SECTIONS.map(s => [s.id, []]));
+  const shows = {};
+  for (const r of rows) {
+    const size = sizes[r.file] || byKey[fileKey(r.file)];
+    if (!size) { console.warn(`images.csv: no web image for "${r.file}" (run tools/build_images.py; names are case-sensitive)`); continue; }
+    const ids = r.sections.map(n => { const id = sectionId(n); if (!id) console.warn(`images.csv: unknown section "${n}" for ${r.file}`); return id; }).filter(Boolean);
+    let item;
+    if (r.show) {
+      const key = r.show.toLowerCase();
+      if (shows[key]) {                                                  // later rows: more frames, same spot
+        const sh = shows[key];
+        sh.frames.push(size.src);
+        sh.orients.add(size.h > size.w);                                  // portrait / landscape mix
+        sh.ratios.add(Math.round(size.h / size.w * 50));                  // frames of different proportions
+        if (!sh.title && r.title) sh.title = r.title;                     // caption: the first title given in its rows
+        if (!sh.lineSize && r.size) sh.lineSize = r.size;                 // size: the first one given in its rows
+        if (!sh.pad && r.pad) sh.pad = r.pad;                             // padding: the first one given in its rows
+        continue;
+      }
+      item = shows[key] = { show: true, frames: [size.src], orients: new Set([size.h > size.w]), ratios: new Set([Math.round(size.h / size.w * 50)]), w: size.w, h: size.h, title: r.title, lineSize: r.size, pad: r.pad, alt: r.alt || 'Slideshow of studio and exhibition photographs', ownAlt: r.alt, ...SHOW, width: SHOW_WIDTH[key] || SHOW.width };
+    } else {
+      item = { src: size.src, w: size.w, h: size.h, title: r.title, lineSize: r.size, pad: r.pad, alt: r.alt || 'Photograph, HdK Berlin, 1988–1994' };
+    }
+    ids.forEach(id => items[id].push(item));
+  }
+  for (const sh of Object.values(shows)) if (sh.frames.length === 1)   // a slideshow of one image is shown as a plain photo
+    Object.assign(sh, { show: false, src: sh.frames[0], alt: sh.ownAlt || 'Photograph, HdK Berlin, 1988–1994' });
+  // placeholders: a section with no photos of its own borrows some, until its photos are added
+  const pool = (items[PLACEHOLDER_FROM] || []).filter(it => !it.show);
+  for (const s of SECTIONS) {
+    s.images = items[s.id];
+    if (s.id !== PLACEHOLDER_FROM && s.id !== 'overview' && !s.images.length)   // the first page shows the study path instead   // only a section with nothing of its own (slideshows count)
+      s.images = s.images.concat(shuffle(pool).slice(0, Math.max(0, PLACEHOLDER_COUNT - s.images.length)));
+  }
+}
+
+/* Slots taken from the desktop Figma frame (1440 wide): column, width, left offset, gap above.
+   Images fill these slots in csv row order; each slot keeps its place in the arrangement. */
+const COL_W = [473, 523, Infinity];   // column widths in the frame: an image stays 27 short of the next column
+const SLOTS = [
+  { col: 0, w: 446, x: 0,  gap: 0 },
+  { col: 1, w: 496, x: 0,  gap: 0 },
+  { col: 2, w: 367, x: 0,  gap: 0 },
+  { col: 0, w: 446, x: 0,  gap: 15 },
+  { col: 1, w: 564, x: 0,  gap: 22 },
+  { col: 2, w: 279, x: 68, gap: 34 },
+  { col: 0, w: 414, x: 0,  gap: 33 },
+  { col: 1, w: 318, x: 0,  gap: 23 },
+  { col: 2, w: 330, x: 24, gap: 40 },
+];
+/* Mobile rhythm from the mobile Figma frame (378 px content width): width and left offset in %. */
+const MOBILE = [[100,0],[83,2],[92,6],[79,0],[87,13],[87,0],[50,49],[68,0],[100,0]];
+
+/* ---------------- helpers ---------------- */
+const $ = s => document.querySelector(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const isMobile = () => matchMedia('(max-width: 700px)').matches;
+
+let ORDER = {};
+let current = null;
+
+/* ---------------- nav ---------------- */
+const datesEl = $('.dates'), namesEl = $('.sections');
+function renderNav() { SECTIONS.forEach(s => {
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = s.dates; b.dataset.id = s.id;
+  b.setAttribute('aria-label', `${s.dates}: ${s.name}`);
+  b.addEventListener('click', () => select(s.id, true));
+  li.appendChild(b); datesEl.appendChild(li);
+  const n = document.createElement('li'); n.dataset.id = s.id;
+  const nb = document.createElement('button');
+  nb.type = 'button'; nb.tabIndex = -1;           // same target as the date link, so keyboard users get one stop per section
+  const k = s.name.indexOf(' (');                  // "Name (Place)" breaks before the bracket
+  if (k > 0) { nb.append(s.name.slice(0, k), document.createElement('br'), s.name.slice(k + 1)); li.classList.add('two'); n.classList.add('two'); }
+  else nb.textContent = s.name;
+  nb.addEventListener('click', () => select(s.id, true));
+  n.appendChild(nb); namesEl.appendChild(n);
+}); }
+
+function renderCopy(s) {
+  const el = $('.copy');
+  let h = '';
+  if (s.copy.paras.length) h += s.copy.paras.map(p => `<p>${p}</p>`).join('');
+  if (s.copy.bullets.length) h += '<ul>' + s.copy.bullets.map(b => `<li>${b}</li>`).join('') + '</ul>';
+  if (s.copy.meta.length) h += '<div class="meta">' + s.copy.meta.map(m => `<p>${m}</p>`).join('') + '</div>';
+  el.innerHTML = h;
+  el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+}
+
+/* ---------------- study path (first page) ---------------- */
+const PATH = [   // your own semesters (S 88 = 1 … W 93/94 = 12); "std" is the standard plan from the regulations
+  { id: 'probation', n: 'Probation', de: 'Probesemester', when: 'S 1988 · semester 1', s: 1, e: 1, ms: 'Portfolio review', at: 'S 88', end: 'Review of the semester’s work by the admissions committee' },
+  { id: 'basic', n: 'Basic studies', de: 'Grundstudium', when: 'W 88/89 – S 90 · semesters 2–5', std: 'standard: 2–4', s: 2, e: 5, ms: 'Zwischenprüfung', at: 'S 90', end: 'Intermediate exam (Zwischenprüfung)' },
+  { id: 'class', n: 'Advanced studies', de: 'Hauptstudium', when: 'W 90/91 – W 92/93 · semesters 6–10', std: 'standard: 5–9', s: 6, e: 10, ms: 'Abschlussprüfung', at: 'W 92/93', end: 'Final practical exam (Abschlussprüfung Fachpraxis)' },
+  { id: 'meister', n: 'Meisterschüler', de: 'Meisterschülerstudium', when: 'S 93 – W 93/94 · semesters 11–12', std: 'standard: +2, up to +4', s: 11, e: 12, ms: 'Ernennung', at: '1994', end: 'Appointment as Meisterschüler (Ernennung)' },
+];
+const TERMS = ['S 88', 'W 88/89', 'S 89', 'W 89/90', 'S 90', 'W 90/91', 'S 91', 'W 91/92', 'S 92', 'W 92/93', 'S 93', 'W 93/94'];
+function renderPath() {
+  const el = document.createElement('div');
+  el.className = 'path';
+  const pad = n => '[' + String(n).padStart(2, '0') + ']';
+  let h = '';
+  PATH.forEach((p, i) => {
+    const ex = i * 48;   // exploded view: phases drift apart to the right (the first stays in place)
+    h += `<div class="ph" data-i="${i}" style="grid-column:${p.s}/span ${p.e - p.s + 1};--ex:${ex}px;--ey:-44px"><span>${pad(i + 1)}</span><b><a href="#${p.id}">${p.n}</a></b><i>${p.de}</i></div>`;
+    h += `<div class="bar" data-i="${i}" style="grid-column:${p.s}/span ${p.e - p.s + 1};--ex:${ex}px;--ey:0px"></div>`;
+    h += `<div class="ms" data-i="${i}" style="grid-column:${p.e}/span 1;--ex:${ex}px;--ey:76px"><span>${p.ms}<br>${p.at}</span></div>`;   // milestone at the end of the phase, with its date
+  });
+  h += '<div class="ticks">' + TERMS.map((t, k) => { const i = PATH.findIndex(p => k + 1 >= p.s && k + 1 <= p.e); return `<span style="--ex:${i * 48}px;--ey:34px">${t}</span>`; }).join('') + '</div>';   // real terms instead of semester numbers
+  el.innerHTML = `<h2 class="path-h">How to Become<br>a Meisterschüler<br>at HdK Berlin</h2><div class="scroll" aria-label="Timeline"><div class="tl">${h}</div></div>` +
+    `<div class="list"><div class="row h"><span>[No]</span><span>Phase</span><span>German</span><span>When</span><span>Ends with</span></div>` +
+    PATH.map((p, i) => `<div class="row" data-i="${i}"><span>${pad(i + 1)}</span><span><a href="#${p.id}">${p.n}</a></span><span>${p.de}</span><span>${p.when.replace(' · ', '<br>')}</span><span>${p.end}</span></div>`).join('') +
+    `</div><div class="src">Source: HdK Berlin, Fachbereich 6, regulations SoSe 1994</div>`;
+  const tl = el.querySelector('.tl'), list = el.querySelector('.list'), items = el.querySelectorAll('[data-i]');
+  const focus = i => {
+    tl.classList.toggle('on', i != null); list.classList.toggle('on', i != null);
+    items.forEach(x => x.classList.toggle('x', i != null && x.dataset.i == i));
+  };
+  const hover = matchMedia('(hover: hover)').matches;   // touch screens: no hover highlight, so a swipe never gets stuck on a phase
+  items.forEach(x => {
+    if (hover) x.addEventListener('mouseenter', () => focus(x.dataset.i));
+    if (hover) x.addEventListener('mouseleave', () => focus(null));
+    x.addEventListener('click', e => { e.preventDefault(); select(PATH[x.dataset.i].id, true); });   // click a phase: open its section
+  });
+  requestAnimationFrame(() => [...el.children].forEach((c, k) => {   // headline, table, source: rise in turn, like the images; the timeline assembles from an exploded view
+    if (c.classList.contains('scroll')) {
+      el.classList.add('boom');
+      setTimeout(() => el.classList.remove('boom'), 2700);
+      return;
+    }
+    c.style.setProperty('--d', `${k < 2 ? 0 : 1500 + (k - 2) * 90}ms`); c.classList.add('in');   // table and source wait until the timeline has assembled
+  }));
+  return el;
+}
+
+/* ---------------- board ---------------- */
+function renderBoard(s) {
+  const board = $('.board');
+  board.innerHTML = '';
+  const cols = [0, 1, 2].map(() => { const c = document.createElement('div'); c.className = 'col'; board.appendChild(c); return c; });
+  const mobile = isMobile();
+  timers.forEach(clearInterval); timers = [];
+  const figs = ORDER[s.id].map((im, i) => {
+    if (im.show) return renderSlideshow(im, i, cols, board, mobile);
+    const caption = im.title || '';
+    const slot = SLOTS[i % SLOTS.length];
+    const fig = document.createElement('figure');
+    let w = Math.min(slot.w, COL_W[slot.col] - 27);   // never reach into the next column
+    if (im.h > im.w) w = Math.min(w, 300);          // portraits stay slim
+    if (mobile) {
+      const [mw, mx] = MOBILE[i % MOBILE.length];
+      const pw = im.h > im.w ? Math.min(mw, 55) : mw;
+      fig.style.width = pw + '%';
+      fig.style.marginLeft = Math.min(mx, 100 - pw) + '%';
+    } else {
+      fig.style.width = `calc(${w} * var(--u))`;
+      fig.style.marginLeft = `calc(${slot.x} * var(--u))`;
+      fig.style.marginTop = `calc(${slot.gap + (caption ? 0 : 18)} * var(--u))`;
+    }
+    fig.innerHTML = (caption ? `<figcaption>${caption}</figcaption>` : '') +
+      `<img src="${im.src}" width="${im.w}" height="${im.h}" alt="${esc(im.alt)}" loading="${i < 6 ? 'eager' : 'lazy'}" decoding="async">`;
+    (mobile ? board : cols[slot.col]).appendChild(fig);
+    return fig;
+  });
+  if (LINE_SECTIONS.includes(s.id)) {   // trial: everything in one line, right-aligned, same widths and gaps
+    board.classList.add('line');
+    figs.forEach((f, i) => {
+      const im = ORDER[s.id][i];
+      const small = im.show ? (im.orients.size === 1 && im.h > im.w) : im.h > im.w;
+      const lw = (LINE_W[im.lineSize] || (small ? LINE_W.small : LINE_W.medium)) + 'vw';
+      f.style.marginLeft = ''; f.style.maxWidth = ''; f.style.width = lw;
+      if (im.pad) {   // Padding column: grey bands left and right, the normal margin plus 50% or 75%; the image keeps its size, the block grows
+        const media = f.querySelector(':scope > img, :scope > .frames');
+        const box = document.createElement('div'); box.className = 'padbox';
+        media.replaceWith(box); box.appendChild(media);
+        f.classList.add('pad'); f.style.setProperty('--p', `var(--pad${im.pad})`);
+        f.style.width = `calc(${lw} + 2 * var(--p))`;
+      }
+      if (!f.querySelector('figcaption')) f.insertAdjacentHTML('afterbegin', '<figcaption aria-hidden="true">&nbsp;</figcaption>');   // no title: keep the same gap below as a labelled image
+      board.appendChild(f);
+    });
+    cols.forEach(c => c.remove());
+  } else board.classList.remove('line');
+  const centred = s.id === 'overview';
+  board.classList.toggle('centred', centred); document.body.classList.toggle('centred', centred);
+  if (centred) { figs.forEach(f => { f.style.marginLeft = f.style.marginTop = ''; board.appendChild(f); }); cols.forEach(c => c.remove()); board.appendChild(renderPath()); }   // first page: the study path table
+  // build up from the bottom, staggered in reading order (top to bottom, then left to right)
+  requestAnimationFrame(() => {
+    figs.map(f => ({ f, r: f.getBoundingClientRect() }))
+        .sort((a, b) => (a.r.top - b.r.top) || (a.r.left - b.r.left))
+        .forEach(({ f }, k) => { f.style.setProperty('--d', `${k * 90}ms`); f.classList.add('in'); });
+  });
+}
+
+function renderSlideshow(sh, i, cols, board, mobile) {
+  const slot = SLOTS[i % SLOTS.length];
+  const fig = document.createElement('figure');
+  fig.className = 'show';
+  const mixed = sh.orients.size > 1;               // portrait and landscape frames: framed box, each frame centred in it
+  if (mixed) fig.classList.add('mixed');
+  else if (sh.ratios.size > 1) fig.classList.add('uneven');   // same orientation, different proportions
+  const grid = sh.width === 'grid' || sh.width === 'column';
+  if (grid) {                                      // sized like a photo in the same slot
+    fig.classList.add('fit');
+    let w = Math.min(slot.w, COL_W[slot.col] - 27);
+    if (sh.h > sh.w && sh.width === 'grid') w = Math.min(w, 300);
+    if (mobile) {
+      const [mw, mx] = MOBILE[i % MOBILE.length];
+      const pw = sh.h > sh.w && sh.width === 'grid' ? Math.min(mw, 55) : mw;
+      fig.style.width = pw + '%';
+      fig.style.marginLeft = Math.min(mx, 100 - pw) + '%';
+    } else fig.style.width = `calc(${w} * var(--u))`;
+    if (sh.width === 'column') {                   // the full column: no offset, as wide as the column allows
+      fig.style.width = mobile ? '100%' : (COL_W[slot.col] < Infinity ? `calc(${COL_W[slot.col] - 27} * var(--u))` : '100%');
+      fig.style.marginLeft = '0';
+    }
+  } else {
+    fig.style.width = sh.width + 'px';
+    fig.style.maxWidth = '100%';
+    if (mobile) fig.style.marginLeft = (MOBILE[i % MOBILE.length][1]) + '%';
+  }
+  if (!mobile) {
+    if (sh.width !== 'column') fig.style.marginLeft = `calc(${slot.x} * var(--u))`;
+    fig.style.marginTop = `calc(${slot.gap + (sh.title ? 0 : 18)} * var(--u))`;
+  }
+  fig.innerHTML = (sh.title ? `<figcaption>${sh.title}</figcaption>` : '') +
+    `<div class="frames"${grid ? ` style="aspect-ratio:${sh.w}/${sh.h}"` : mixed ? ' style="aspect-ratio:1/1"' : ''}>` + sh.frames.map((src, k) =>
+      `<img src="${src}" width="${sh.w}" height="${sh.h}" alt="${k ? '' : esc(sh.alt)}"${k ? ' aria-hidden="true"' : ''} class="${k ? '' : 'on'}">`).join('') + '</div>';
+  (mobile ? board : cols[slot.col]).appendChild(fig);
+  const imgs = fig.querySelectorAll('img');
+  let at = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    timers.push(setInterval(() => {
+      if (document.hidden) return;
+      imgs[at].classList.remove('on');
+      at = (at + 1) % imgs.length;
+      imgs[at].classList.add('on');
+    }, sh.interval));
+  }
+  return fig;
+}
+
+function select(id, user) {
+  if (id === current) return;
+  current = id;
+  const s = SECTIONS.find(x => x.id === id);
+  datesEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === id ? 'true' : 'false'));
+  namesEl.querySelectorAll('li').forEach(li => li.classList.toggle('on', li.dataset.id === id));
+  renderCopy(s);
+  renderBoard(s);
+  if (user) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  history.replaceState(null, '', '#' + id);
+}
+
+// keep the image area clear of the fixed top area, whatever its height
+const topEl = $('.top');
+const topRO = new ResizeObserver(() => document.documentElement.style.setProperty('--top', topEl.offsetHeight + 'px'));
+topRO.observe(topEl);
+
+$('#totop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// re-lay out when crossing the mobile breakpoint
+let wasMobile = isMobile();
+addEventListener('resize', () => { if (current && isMobile() !== wasMobile) { wasMobile = isMobile(); const id = current; current = null; select(id); } });
+
+async function load() {
+  const get = (f, as) => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ': ' + r.status); return r[as](); });
+  try {
+    const [csv, sizes, md] = await Promise.all([get('data/images.csv', 'text'), get('data/image-sizes.json', 'json'), get('data/sections.md', 'text')]);
+    SECTIONS = parseSections(md);
+    buildImages(parseCSV(csv), sizes);
+  } catch (e) {
+    console.error(e);
+    $('.board').textContent = 'The content could not be loaded. If you opened index.html straight from the disk, start a local web server in the site folder instead (python3 -m http.server) and open http://localhost:8000.';
+    return;
+  }
+  ORDER = Object.fromEntries(SECTIONS.map(s => [s.id, s.images]));   // fixed order: the order of rows in images.csv (a slideshow sits at its first row)
+  renderNav();
+  const start = SECTIONS.find(s => '#' + s.id === location.hash);
+  select(start ? start.id : SECTIONS[0].id);
+}
+load();
+</script>
+</body>
+</html>

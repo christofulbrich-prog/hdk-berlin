@@ -184,6 +184,10 @@
   .padbox { padding: 0 var(--p); background: #f1efec; }
   .padbox > img { display: block; width: 100%; }
   @media (max-width: 700px) { :root { --pad50: 0px; --pad75: 0px; } }   /* phones: the whole line is already grey and full width, so extra padding would only shrink the image */
+  /* scroll hint: small grey [Scroll] bottom right on the image pages; fades out once the page is scrolled */
+  .hint { position: fixed; right: 20px; bottom: 10px; z-index: 5; color: var(--grey); font-size: 10px; text-transform: uppercase; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+  .hint.on { opacity: 1; transition-delay: 1.2s; }   /* appears once the images have risen in */
+  .hint.on.gone { opacity: 0; transition-delay: 0s; }
 </style>
 </head>
 <body>
@@ -458,6 +462,7 @@ function renderBoard(s) {
     });
     cols.forEach(c => c.remove());
   } else board.classList.remove('line');
+  requestAnimationFrame(() => { hint.classList.remove('on', 'gone'); requestAnimationFrame(updateHint); });   // scroll hint: fresh for each page
   const centred = s.id === 'overview';
   board.classList.toggle('centred', centred); document.body.classList.toggle('centred', centred);
   if (centred) { figs.forEach(f => { f.style.marginLeft = f.style.marginTop = ''; board.appendChild(f); }); cols.forEach(c => c.remove()); board.appendChild(renderPath()); }   // first page: the study path table
@@ -556,6 +561,14 @@ async function load() {
   const start = SECTIONS.find(s => '#' + s.id === location.hash);
   select(start ? start.id : SECTIONS[0].id);
 }
+const hint = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'hint', textContent: '[Scroll]', ariaHidden: 'true' }));
+function updateHint() {   // only on image pages, only while at the top, only if there is something below
+  const show = current && current !== 'overview' && document.documentElement.scrollHeight > innerHeight + 40;
+  hint.classList.toggle('on', !!show);
+  hint.classList.toggle('gone', scrollY > 40);
+}
+addEventListener('scroll', updateHint, { passive: true });
+addEventListener('resize', updateHint);
 load();
 </script>
 </body>

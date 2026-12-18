@@ -51,7 +51,7 @@
   .sections li.on { color: var(--ink); font-weight: 600; }
   .sections button { color: inherit; font-weight: inherit; text-decoration: underline; text-underline-offset: 1px; text-decoration-thickness: 1px; }   /* names link too, like the dates */
   .sections button:hover { color: var(--ink); }
-  .dates li.two, .sections li.two { min-height: 2.6em; }   /* a name broken onto two lines keeps the rows level (syncNav() in the script also levels names that wrap further, e.g. on phones) */
+  .dates li.two, .sections li.two { min-height: 2.6em; }   /* a name broken onto two lines keeps the rows level */
   .copy { padding-top: 0; }
   .copy ul li { list-style: none; position: relative; padding-left: 10px; }
   .copy ul li::before { content: "•"; position: absolute; left: 0; }
@@ -98,7 +98,7 @@
   /* slideshows that mix portrait and landscape: a tinted square (or the grid box) frames every image, centred */
   .show.mixed .frames { display: block; position: relative; background: #f1efec; }   /* light grey (black was tried) */
   .show.mixed .frames img { position: absolute; inset: 0 4%; width: 92%; height: 100%; object-fit: contain; object-position: center; background: none; }   /* 4% black band left and right */
-  figcaption { color: var(--grey); text-transform: uppercase; height: 18px; font-size: 10px; }   /* body size, same as the copy at the top (owner, Dec 2026; was 8px) */
+  figcaption { color: var(--grey); text-transform: uppercase; height: 18px; font-size: 10px; }   /* titles under the images: 10px, the same size as the copy at the top */
   figure.in, .path > .in { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }   /* study path rises like the images */
   @keyframes rise { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
   .totop { display: none; }
@@ -356,19 +356,16 @@ function renderNav() { SECTIONS.forEach(s => {
   else nb.textContent = s.name;
   nb.addEventListener('click', () => select(s.id, true));
   n.appendChild(nb); namesEl.appendChild(n);
-}); syncNav(); }
-
-// each date stays level with its name, however many lines the name wraps to (phones wrap the long first name onto 4 lines)
-function syncNav() {
-  const d = datesEl.children, n = namesEl.children;
-  for (let i = 0; i < d.length; i++) { d[i].style.minHeight = n[i].style.minHeight = ''; }
-  for (let i = 0; i < d.length; i++) {
-    const h = Math.max(d[i].getBoundingClientRect().height, n[i].getBoundingClientRect().height);
-    d[i].style.minHeight = n[i].style.minHeight = h + 'px';
-  }
+}); levelNav(); }
+// top navigation: each date stays level with its name, however many lines the name wraps onto (phones wrap the long first name)
+function levelNav() {
+  const d = [...datesEl.children], n = [...namesEl.children];
+  d.forEach((li, i) => { li.style.minHeight = n[i].style.minHeight = ''; });
+  const hs = d.map((li, i) => Math.max(li.getBoundingClientRect().height, n[i].getBoundingClientRect().height));
+  d.forEach((li, i) => { li.style.minHeight = n[i].style.minHeight = hs[i] + 'px'; });
 }
-new ResizeObserver(() => requestAnimationFrame(syncNav)).observe(namesEl);
-if (document.fonts) document.fonts.ready.then(syncNav);
+addEventListener('resize', () => levelNav());
+if (document.fonts) document.fonts.ready.then(() => levelNav());
 
 function renderCopy(s) {
   const el = $('.copy');
@@ -540,6 +537,7 @@ function select(id, user) {
   const s = SECTIONS.find(x => x.id === id);
   datesEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === id ? 'true' : 'false'));
   namesEl.querySelectorAll('li').forEach(li => li.classList.toggle('on', li.dataset.id === id));
+  levelNav();   // the bold current name can wrap differently
   renderCopy(s);
   renderBoard(s);
   if (user) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });

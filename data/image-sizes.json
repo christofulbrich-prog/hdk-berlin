@@ -320,7 +320,7 @@
   "h": 1200
  },
  "Bergmann_pressclips.png": {
-  "src": "img/Bergmann_pressclips.webp?v=d0056c13",
+  "src": "img/Bergmann_pressclips.webp?v=e26653ad",
   "w": 1600,
   "h": 837
  },
@@ -580,7 +580,7 @@
   "h": 1284
  },
  "c&w-ca.-1992.png": {
-  "src": "img/c&w-ca.-1992.webp?v=f4247bc1",
+  "src": "img/c&w-ca.-1992.webp?v=78519d58",
   "w": 1325,
   "h": 1600
  },
@@ -1197,6 +1197,81 @@
  "hdk8-8.png": {
   "src": "img/hdk8-8.webp?v=37935782",
   "w": 1137,
+  "h": 1600
+ },
+ "hdk9-06.png": {
+  "src": "img/hdk9-06.webp?v=38c1c5d1",
+  "w": 1126,
+  "h": 1600
+ },
+ "hdk9-07.png": {
+  "src": "img/hdk9-07.webp?v=e78c51c4",
+  "w": 1600,
+  "h": 1177
+ },
+ "hdk9-08.png": {
+  "src": "img/hdk9-08.webp?v=11404c6d",
+  "w": 1192,
+  "h": 1600
+ },
+ "hdk9-09.png": {
+  "src": "img/hdk9-09.webp?v=55897ec4",
+  "w": 1061,
+  "h": 1600
+ },
+ "hdk9-1.png": {
+  "src": "img/hdk9-1.webp?v=f0403d9d",
+  "w": 1600,
+  "h": 1091
+ },
+ "hdk9-10.png": {
+  "src": "img/hdk9-10.webp?v=6309ef91",
+  "w": 1600,
+  "h": 1140
+ },
+ "hdk9-11.png": {
+  "src": "img/hdk9-11.webp?v=8abcb33d",
+  "w": 1600,
+  "h": 1111
+ },
+ "hdk9-13.png": {
+  "src": "img/hdk9-13.webp?v=35228d82",
+  "w": 1600,
+  "h": 1092
+ },
+ "hdk9-14.png": {
+  "src": "img/hdk9-14.webp?v=cb529da1",
+  "w": 1600,
+  "h": 1152
+ },
+ "hdk9-15.png": {
+  "src": "img/hdk9-15.webp?v=f6d1f4d8",
+  "w": 1149,
+  "h": 1600
+ },
+ "hdk9-16.png": {
+  "src": "img/hdk9-16.webp?v=de1c067d",
+  "w": 1172,
+  "h": 1600
+ },
+ "hdk9-2.png": {
+  "src": "img/hdk9-2.webp?v=eed00d93",
+  "w": 1600,
+  "h": 1060
+ },
+ "hdk9-3.png": {
+  "src": "img/hdk9-3.webp?v=d1fe189c",
+  "w": 1095,
+  "h": 1600
+ },
+ "hdk9-4.png": {
+  "src": "img/hdk9-4.webp?v=cd6c1ddd",
+  "w": 1600,
+  "h": 1108
+ },
+ "hdk9-5.png": {
+  "src": "img/hdk9-5.webp?v=c2ed885a",
+  "w": 1071,
   "h": 1600
  },
  "ink_drawing_2.png": {
